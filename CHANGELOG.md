@@ -6,8 +6,8 @@
 
 - fix project init bugs
 - update project init:
-    - make correct call limits file based on parameters
-    - skipping unneeded steps & better log messages
+  - make correct call limits file based on parameters
+  - skipping unneeded steps & better log messages
 
 ## [3.0.4]
 
