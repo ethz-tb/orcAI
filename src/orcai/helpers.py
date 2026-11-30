@@ -62,6 +62,22 @@ def init_project(
         if isinstance(parameter, (Path | str)):
             parameter = read_json(parameter)
 
+        # update default call limits with user provided call times if provided
+        if "calls" in parameter and parameter["calls"] != orcai_parameter_new["calls"]:
+            msgr.info(
+                f"Updating default call duration limits for calls: {parameter['calls']}"
+            )
+            new_call_duration_limits = {"default": (0, None)}
+            for call in parameter["calls"]:
+                new_call_duration_limits.update({call: (0, None)})
+            write_json(
+                new_call_duration_limits,
+                project_dir.joinpath(
+                    "default_call_duration_limits.json".replace("default", project_name)
+                ),
+            )
+
+        # update default parameter with user provided parameter
         for key in parameter:
             if key not in orcai_parameter_new:
                 msgr.warning(f"{key} not found in default orcai parameter. Ignoring.")
@@ -90,6 +106,7 @@ def init_project(
             "default_orcai_parameter.json".replace("default", project_name)
         ),
     )
+
     msgr.success("Project initialized.")
 
 
