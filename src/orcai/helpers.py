@@ -65,7 +65,7 @@ def init_project(
         for key in parameter:
             if key not in orcai_parameter_new:
                 msgr.warning(f"{key} not found in default orcai parameter. Ignoring.")
-            orcai_parameter_new[key].update(parameter[key])
+            orcai_parameter_new.update({key: parameter[key]})
             msgr.info(
                 f'Updating "{key}" in default orcai parameter with',
                 indent=1,
