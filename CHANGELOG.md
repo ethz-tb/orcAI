@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.0.5]
+
+### Changes
+
+- fix project init bugs
+- update project init:
+    - make correct call limits file based on parameters
+    - skipping unneeded steps & better log messages
+
 ## [3.0.4]
 
 ### Changes
@@ -775,4 +784,5 @@
 [3.0.2]:https://github.com/ethz-tb/orcAI/releases/tag/v3.0.2
 [3.0.3]:https://github.com/ethz-tb/orcAI/releases/tag/v3.0.3
 [3.0.4]:https://github.com/ethz-tb/orcAI/releases/tag/v3.0.4
+[3.0.5]:https://github.com/ethz-tb/orcAI/releases/tag/v3.0.5
 
